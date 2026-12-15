@@ -1,0 +1,528 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1B74D6176A7AECD08BDBCF86 /* Presentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 540562A91A1E0603389C75AA /* Presentation.swift */; };
+		2D8AD412CEBFAA09DAA28C31 /* AgentMeter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 945BEE8C7C356CB521FFE6AA /* AgentMeter.swift */; };
+		2F724BCDCB5FA648FE29808E /* AgentMeterWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F89199447DA831A9FC960C1 /* AgentMeterWidget.swift */; };
+		35FBBE35894C5027D5AC9BD2 /* Details.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9841E8908B0EF24A4AF96F62 /* Details.swift */; };
+		5F28759012CB3DB31A0EB1FC /* UsageModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EB99D6AD9B0736B6121375C /* UsageModel.swift */; };
+		6419786EB815BFFD4618A2AD /* Metrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D98A21D54613A68B31E78FF /* Metrics.swift */; };
+		68C71B48D6FD11F657007D60 /* MeterCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AB68A9E53B2D7436CF6EE7C /* MeterCard.swift */; };
+		6E684A981A1F487554E9726B /* AgentMeterWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CD03094B9B5DACCC3B3342D5 /* AgentMeterWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		7E0DC8D1E20263ED488DAA6D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FEC63BCDB276F073F9B8EE5B /* Assets.xcassets */; };
+		861C6035DDE2C59664A807CF /* SummaryFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7F48D93AAF8157BD2C991C4 /* SummaryFile.swift */; };
+		9A2015A36DA1A016F06281CE /* LogReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA085E085511D392B00666BD /* LogReader.swift */; };
+		ADB6AB0A41A1554DC39C6B53 /* Presentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 540562A91A1E0603389C75AA /* Presentation.swift */; };
+		B7062331EA2D4C8EC48FF15C /* UsageScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53F83B0CEF8933405483B4D0 /* UsageScanner.swift */; };
+		BC1E738754B343E2524127E2 /* MeterCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AB68A9E53B2D7436CF6EE7C /* MeterCard.swift */; };
+		C2CE7365C81074E13BC93C3A /* Metrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D98A21D54613A68B31E78FF /* Metrics.swift */; };
+		ED4C98B3B86980CA3A8C6AAC /* Desktop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86C30070B3497992ECBFB7F3 /* Desktop.swift */; };
+		ED546AF3E4FD785D12EB1FF5 /* SummaryFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7F48D93AAF8157BD2C991C4 /* SummaryFile.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		BA8E91FA0794A80DD6E39AF2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A52D259A46B66B0B021E4467 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 140AE65E8B3FB317C68CDC94;
+			remoteInfo = AgentMeterWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		75D34D8573005AE5A8944DA3 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				6E684A981A1F487554E9726B /* AgentMeterWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0EB99D6AD9B0736B6121375C /* UsageModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageModel.swift; sourceTree = "<group>"; };
+		22FF3BC3A1C969559E478864 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		2C0446F8E1F0D429A80E4D2E /* Widget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widget.entitlements; sourceTree = "<group>"; };
+		53F83B0CEF8933405483B4D0 /* UsageScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageScanner.swift; sourceTree = "<group>"; };
+		540562A91A1E0603389C75AA /* Presentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Presentation.swift; sourceTree = "<group>"; };
+		7D98A21D54613A68B31E78FF /* Metrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Metrics.swift; sourceTree = "<group>"; };
+		86C30070B3497992ECBFB7F3 /* Desktop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Desktop.swift; sourceTree = "<group>"; };
+		8F89199447DA831A9FC960C1 /* AgentMeterWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentMeterWidget.swift; sourceTree = "<group>"; };
+		945BEE8C7C356CB521FFE6AA /* AgentMeter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentMeter.swift; sourceTree = "<group>"; };
+		9841E8908B0EF24A4AF96F62 /* Details.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Details.swift; sourceTree = "<group>"; };
+		9AB68A9E53B2D7436CF6EE7C /* MeterCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeterCard.swift; sourceTree = "<group>"; };
+		AA085E085511D392B00666BD /* LogReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogReader.swift; sourceTree = "<group>"; };
+		C3617084D74F29EC0641746A /* Agent Meter.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Agent Meter.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		CD03094B9B5DACCC3B3342D5 /* AgentMeterWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AgentMeterWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E5C62D0E84248A228AF76936 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		F7F48D93AAF8157BD2C991C4 /* SummaryFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryFile.swift; sourceTree = "<group>"; };
+		FEC63BCDB276F073F9B8EE5B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		016BC01FF83D3D954DE30D53 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				945BEE8C7C356CB521FFE6AA /* AgentMeter.swift */,
+				86C30070B3497992ECBFB7F3 /* Desktop.swift */,
+				9841E8908B0EF24A4AF96F62 /* Details.swift */,
+				22FF3BC3A1C969559E478864 /* Info.plist */,
+				0EB99D6AD9B0736B6121375C /* UsageModel.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		397686F0CE93ECE3BCA68FE1 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				AA085E085511D392B00666BD /* LogReader.swift */,
+				7D98A21D54613A68B31E78FF /* Metrics.swift */,
+				F7F48D93AAF8157BD2C991C4 /* SummaryFile.swift */,
+				53F83B0CEF8933405483B4D0 /* UsageScanner.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		39EB480710ACB0D499AF4028 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				8F89199447DA831A9FC960C1 /* AgentMeterWidget.swift */,
+				E5C62D0E84248A228AF76936 /* Info.plist */,
+				2C0446F8E1F0D429A80E4D2E /* Widget.entitlements */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		44830A8DC9E60DC2452C6309 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				FEC63BCDB276F073F9B8EE5B /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		4E08549E2B7C7A6BCC4E512F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C3617084D74F29EC0641746A /* Agent Meter.app */,
+				CD03094B9B5DACCC3B3342D5 /* AgentMeterWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D65E6F1C785715A72B86E06C /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				9AB68A9E53B2D7436CF6EE7C /* MeterCard.swift */,
+				540562A91A1E0603389C75AA /* Presentation.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		F2B96D7919559B156265F7F1 = {
+			isa = PBXGroup;
+			children = (
+				016BC01FF83D3D954DE30D53 /* App */,
+				397686F0CE93ECE3BCA68FE1 /* Core */,
+				44830A8DC9E60DC2452C6309 /* Resources */,
+				D65E6F1C785715A72B86E06C /* Shared */,
+				39EB480710ACB0D499AF4028 /* Widget */,
+				4E08549E2B7C7A6BCC4E512F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		140AE65E8B3FB317C68CDC94 /* AgentMeterWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0DB31580232F049AB3ED7F4A /* Build configuration list for PBXNativeTarget "AgentMeterWidget" */;
+			buildPhases = (
+				4DCF289B6D2C31BAA3A772C0 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AgentMeterWidget;
+			packageProductDependencies = (
+			);
+			productName = AgentMeterWidget;
+			productReference = CD03094B9B5DACCC3B3342D5 /* AgentMeterWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		63809EA5183BF71A647EA8F8 /* AgentMeter */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3D8E60575CE0A11D21464322 /* Build configuration list for PBXNativeTarget "AgentMeter" */;
+			buildPhases = (
+				E3B26ED23B78E49411E5AEA2 /* Sources */,
+				BA5F64ABE141BE937753527E /* Resources */,
+				75D34D8573005AE5A8944DA3 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				23EA34A78E76A1A996D756FB /* PBXTargetDependency */,
+			);
+			name = AgentMeter;
+			packageProductDependencies = (
+			);
+			productName = AgentMeter;
+			productReference = C3617084D74F29EC0641746A /* Agent Meter.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A52D259A46B66B0B021E4467 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					140AE65E8B3FB317C68CDC94 = {
+						ProvisioningStyle = Manual;
+					};
+					63809EA5183BF71A647EA8F8 = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 6C8D78280AB8036C0C2048AC /* Build configuration list for PBXProject "AgentMeter" */;
+			developmentRegion = ko;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				ko,
+			);
+			mainGroup = F2B96D7919559B156265F7F1;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 4E08549E2B7C7A6BCC4E512F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				63809EA5183BF71A647EA8F8 /* AgentMeter */,
+				140AE65E8B3FB317C68CDC94 /* AgentMeterWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BA5F64ABE141BE937753527E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7E0DC8D1E20263ED488DAA6D /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4DCF289B6D2C31BAA3A772C0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2F724BCDCB5FA648FE29808E /* AgentMeterWidget.swift in Sources */,
+				68C71B48D6FD11F657007D60 /* MeterCard.swift in Sources */,
+				6419786EB815BFFD4618A2AD /* Metrics.swift in Sources */,
+				ADB6AB0A41A1554DC39C6B53 /* Presentation.swift in Sources */,
+				861C6035DDE2C59664A807CF /* SummaryFile.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E3B26ED23B78E49411E5AEA2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2D8AD412CEBFAA09DAA28C31 /* AgentMeter.swift in Sources */,
+				ED4C98B3B86980CA3A8C6AAC /* Desktop.swift in Sources */,
+				35FBBE35894C5027D5AC9BD2 /* Details.swift in Sources */,
+				9A2015A36DA1A016F06281CE /* LogReader.swift in Sources */,
+				BC1E738754B343E2524127E2 /* MeterCard.swift in Sources */,
+				C2CE7365C81074E13BC93C3A /* Metrics.swift in Sources */,
+				1B74D6176A7AECD08BDBCF86 /* Presentation.swift in Sources */,
+				ED546AF3E4FD785D12EB1FF5 /* SummaryFile.swift in Sources */,
+				5F28759012CB3DB31A0EB1FC /* UsageModel.swift in Sources */,
+				B7062331EA2D4C8EC48FF15C /* UsageScanner.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		23EA34A78E76A1A996D756FB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 140AE65E8B3FB317C68CDC94 /* AgentMeterWidget */;
+			targetProxy = BA8E91FA0794A80DD6E39AF2 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		044AFB6095E4ECD4DF02FC42 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.agentmeter.mac;
+				PRODUCT_NAME = "Agent Meter";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		7254976F92255BD277EF58B5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Widget/Widget.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.agentmeter.mac.Widget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		7949AA0A53DA1B58B57F5CF3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.agentmeter.mac;
+				PRODUCT_NAME = "Agent Meter";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		9190D6570EACD9F7AA1FC67C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Widget/Widget.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.agentmeter.mac.Widget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		C387DAD9AE5FB81BB9B0505E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEPLOYMENT_POSTPROCESSING = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				OTHER_SWIFT_FLAGS = (
+					"$(inherited)",
+					"-file-prefix-map",
+					"$(SRCROOT)=.",
+					"-debug-prefix-map",
+					"$(SRCROOT)=.",
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				STRIP_INSTALLED_PRODUCT = YES;
+				STRIP_STYLE = all;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_SERIALIZE_DEBUGGING_OPTIONS = NO;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		C7EA363755AEABBB79041E99 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0DB31580232F049AB3ED7F4A /* Build configuration list for PBXNativeTarget "AgentMeterWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7254976F92255BD277EF58B5 /* Debug */,
+				9190D6570EACD9F7AA1FC67C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		3D8E60575CE0A11D21464322 /* Build configuration list for PBXNativeTarget "AgentMeter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				044AFB6095E4ECD4DF02FC42 /* Debug */,
+				7949AA0A53DA1B58B57F5CF3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6C8D78280AB8036C0C2048AC /* Build configuration list for PBXProject "AgentMeter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C7EA363755AEABBB79041E99 /* Debug */,
+				C387DAD9AE5FB81BB9B0505E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A52D259A46B66B0B021E4467 /* Project object */;
+}

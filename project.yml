@@ -1,0 +1,73 @@
+name: AgentMeter
+options:
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+  xcodeVersion: "26.0"
+  developmentLanguage: ko
+settings:
+  base:
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    CURRENT_PROJECT_VERSION: 1
+    MARKETING_VERSION: 0.1.0
+    ENABLE_HARDENED_RUNTIME: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    GENERATE_INFOPLIST_FILE: NO
+    SWIFT_EMIT_LOC_STRINGS: NO
+  configs:
+    Release:
+      GCC_GENERATE_DEBUGGING_SYMBOLS: NO
+      SWIFT_SERIALIZE_DEBUGGING_OPTIONS: NO
+      DEPLOYMENT_POSTPROCESSING: YES
+      STRIP_INSTALLED_PRODUCT: YES
+      STRIP_STYLE: all
+      OTHER_SWIFT_FLAGS:
+        - "$(inherited)"
+        - "-file-prefix-map"
+        - "$(SRCROOT)=."
+        - "-debug-prefix-map"
+        - "$(SRCROOT)=."
+targets:
+  AgentMeter:
+    platform: macOS
+    type: application
+    productName: Agent Meter
+    sources: [App, Core, Shared, Resources/Assets.xcassets]
+    settings:
+      base:
+        PRODUCT_NAME: Agent Meter
+        PRODUCT_BUNDLE_IDENTIFIER: dev.agentmeter.mac
+        INFOPLIST_FILE: App/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_APP_SANDBOX: NO
+    dependencies:
+      - target: AgentMeterWidget
+        embed: true
+  AgentMeterWidget:
+    platform: macOS
+    type: app-extension
+    sources:
+      - Widget
+      - Core/Metrics.swift
+      - Core/SummaryFile.swift
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.agentmeter.mac.Widget
+        INFOPLIST_FILE: Widget/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Widget/Widget.entitlements
+        ENABLE_APP_SANDBOX: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+schemes:
+  AgentMeter:
+    build:
+      targets:
+        AgentMeter: all
+    run:
+      config: Debug
+    archive:
+      config: Release
