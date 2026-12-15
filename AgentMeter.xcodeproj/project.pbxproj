@@ -19,12 +19,14 @@
 		861C6035DDE2C59664A807CF /* SummaryFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7F48D93AAF8157BD2C991C4 /* SummaryFile.swift */; };
 		9A2015A36DA1A016F06281CE /* LogReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA085E085511D392B00666BD /* LogReader.swift */; };
 		ADB6AB0A41A1554DC39C6B53 /* Presentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 540562A91A1E0603389C75AA /* Presentation.swift */; };
+		B40271BEF333E2748DAB0D4B /* MenuLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B0316469E75E1A2657E6773 /* MenuLayout.swift */; };
 		B7062331EA2D4C8EC48FF15C /* UsageScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53F83B0CEF8933405483B4D0 /* UsageScanner.swift */; };
 		BC1E738754B343E2524127E2 /* MeterCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AB68A9E53B2D7436CF6EE7C /* MeterCard.swift */; };
 		C2CE7365C81074E13BC93C3A /* Metrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D98A21D54613A68B31E78FF /* Metrics.swift */; };
 		E95A2F1300C328FB35D1D201 /* ClaudeIntegration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F9F41727516D31C2D0CC72B /* ClaudeIntegration.swift */; };
 		ED4C98B3B86980CA3A8C6AAC /* Desktop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86C30070B3497992ECBFB7F3 /* Desktop.swift */; };
 		ED546AF3E4FD785D12EB1FF5 /* SummaryFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7F48D93AAF8157BD2C991C4 /* SummaryFile.swift */; };
+		EDD3425A1239936CDC967E08 /* MenuPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FE56D989A2194FC49E2E195 /* MenuPanel.swift */; };
 		F27FFED9519EDF255EBB30E5 /* ClaudeStatusLine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F051DFCC4782B3C9B4C1216 /* ClaudeStatusLine.swift */; };
 		F81DEAE8EF1A2962FFD26D3A /* ClaudeLimits.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78B8C4FCF72238DE7153C80A /* ClaudeLimits.swift */; };
 /* End PBXBuildFile section */
@@ -57,8 +59,10 @@
 		0EB99D6AD9B0736B6121375C /* UsageModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageModel.swift; sourceTree = "<group>"; };
 		22FF3BC3A1C969559E478864 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		2C0446F8E1F0D429A80E4D2E /* Widget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widget.entitlements; sourceTree = "<group>"; };
+		3B0316469E75E1A2657E6773 /* MenuLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuLayout.swift; sourceTree = "<group>"; };
 		53F83B0CEF8933405483B4D0 /* UsageScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageScanner.swift; sourceTree = "<group>"; };
 		540562A91A1E0603389C75AA /* Presentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Presentation.swift; sourceTree = "<group>"; };
+		6FE56D989A2194FC49E2E195 /* MenuPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuPanel.swift; sourceTree = "<group>"; };
 		78B8C4FCF72238DE7153C80A /* ClaudeLimits.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeLimits.swift; sourceTree = "<group>"; };
 		7D98A21D54613A68B31E78FF /* Metrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Metrics.swift; sourceTree = "<group>"; };
 		7F051DFCC4782B3C9B4C1216 /* ClaudeStatusLine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeStatusLine.swift; sourceTree = "<group>"; };
@@ -84,6 +88,7 @@
 				86C30070B3497992ECBFB7F3 /* Desktop.swift */,
 				9841E8908B0EF24A4AF96F62 /* Details.swift */,
 				22FF3BC3A1C969559E478864 /* Info.plist */,
+				6FE56D989A2194FC49E2E195 /* MenuPanel.swift */,
 				0EB99D6AD9B0736B6121375C /* UsageModel.swift */,
 			);
 			path = App;
@@ -96,6 +101,7 @@
 				78B8C4FCF72238DE7153C80A /* ClaudeLimits.swift */,
 				7F051DFCC4782B3C9B4C1216 /* ClaudeStatusLine.swift */,
 				AA085E085511D392B00666BD /* LogReader.swift */,
+				3B0316469E75E1A2657E6773 /* MenuLayout.swift */,
 				7D98A21D54613A68B31E78FF /* Metrics.swift */,
 				F7F48D93AAF8157BD2C991C4 /* SummaryFile.swift */,
 				53F83B0CEF8933405483B4D0 /* UsageScanner.swift */,
@@ -263,6 +269,8 @@
 				ED4C98B3B86980CA3A8C6AAC /* Desktop.swift in Sources */,
 				35FBBE35894C5027D5AC9BD2 /* Details.swift in Sources */,
 				9A2015A36DA1A016F06281CE /* LogReader.swift in Sources */,
+				B40271BEF333E2748DAB0D4B /* MenuLayout.swift in Sources */,
+				EDD3425A1239936CDC967E08 /* MenuPanel.swift in Sources */,
 				BC1E738754B343E2524127E2 /* MeterCard.swift in Sources */,
 				C2CE7365C81074E13BC93C3A /* Metrics.swift in Sources */,
 				1B74D6176A7AECD08BDBCF86 /* Presentation.swift in Sources */,
@@ -391,7 +399,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEPLOYMENT_POSTPROCESSING = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -409,7 +417,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 0.2.0;
+				MARKETING_VERSION = 0.2.1;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				OTHER_SWIFT_FLAGS = (
@@ -468,7 +476,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -490,7 +498,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 0.2.0;
+				MARKETING_VERSION = 0.2.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;

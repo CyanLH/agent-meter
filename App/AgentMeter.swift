@@ -4,7 +4,7 @@ import SwiftUI
 @main @MainActor
 final class AgentMeter: NSObject, NSApplicationDelegate {
     private let model = UsageModel()
-    private let popover = NSPopover()
+    private let menuPanel = MenuPanel()
     private var status: NSStatusItem!
     private var desktop: Desktop?
     private var pendingOpen = false
@@ -36,9 +36,8 @@ final class AgentMeter: NSObject, NSApplicationDelegate {
             button.font = .monospacedDigitSystemFont(ofSize: 12, weight: .medium)
             button.target = self
             button.action = #selector(toggleDetails)
+            button.sendAction(on: .leftMouseDown)
         }
-        popover.behavior = .transient
-        popover.contentViewController = NSHostingController(rootView: Details(model: model))
         desktop = Desktop(model: model) { [weak self] in self?.openDetails() }
         model.panelChanged = { [weak self] in self?.desktop?.update() }
         model.valueChanged = { [weak self] in self?.updateTitle() }
@@ -56,7 +55,10 @@ final class AgentMeter: NSObject, NSApplicationDelegate {
         if pendingOpen { openDetails() }
     }
 
-    func applicationDidChangeScreenParameters(_ notification: Notification) { desktop?.update() }
+    func applicationDidChangeScreenParameters(_ notification: Notification) {
+        desktop?.update()
+        menuPanel.fitToScreen()
+    }
 
     func application(_ application: NSApplication, open urls: [URL]) {
         if urls.contains(where: { $0.scheme == "agentmeter" && $0.host == "usage" }) { openDetails() }
@@ -78,16 +80,13 @@ final class AgentMeter: NSObject, NSApplicationDelegate {
     @objc private func refresh() { model.reload() }
 
     @objc private func toggleDetails() {
-        if popover.isShown { popover.performClose(nil) } else { openDetails() }
+        openDetails(click: NSEvent.mouseLocation)
     }
 
-    private func openDetails() {
+    private func openDetails(click: CGPoint? = nil) {
         guard let button = status?.button else { pendingOpen = true; return }
         pendingOpen = false
         if let last = model.summary?.updated, Date().timeIntervalSince(last) > 15 { refresh() }
-        if !popover.isShown {
-            popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
-        }
-        popover.contentViewController?.view.window?.makeKey()
+        menuPanel.present(model: model, button: button, click: click)
     }
 }

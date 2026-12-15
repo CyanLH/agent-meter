@@ -2,6 +2,7 @@ import SwiftUI
 
 struct Details: View {
     @Bindable var model: UsageModel
+    var measuring = false
     @Environment(\.colorScheme) private var scheme
     @State private var day: Date?
     @State private var week = false
@@ -42,49 +43,66 @@ struct Details: View {
                         .keyboardShortcut(.defaultAction)
                 }
             }
-            switch page {
-            case .usage:
-                if let data = model.summary {
-                    // Only scroll the metrics when the popover would exceed the available height.
-                    ViewThatFits(in: .vertical) {
-                        metrics(data)
-                        ScrollView { metrics(data) }
-                    }
-                    .frame(maxHeight: max(220, (NSScreen.main?.visibleFrame.height ?? 768) - 200))
-                } else {
-                    ProgressView("사용량을 집계하고 있어요").frame(maxWidth: .infinity, minHeight: 156)
+            .frame(height: 28)
+            // Measure the usage page once when opening. Subsequent navigation and
+            // quota updates stay inside the same window, with the controls pinned.
+            if measuring {
+                content.fixedSize(horizontal: false, vertical: true)
+            } else {
+                ScrollView {
+                    content
                 }
-                Divider()
-                HStack {
-                    Label("데스크톱", systemImage: "macwindow")
-                        .foregroundStyle(.secondary)
-                    Spacer()
-                    Picker("데스크톱 위젯", selection: $model.mode) {
-                        ForEach(PanelMode.allCases) { mode in Text(mode.name).tag(mode) }
-                    }
-                    .labelsHidden().pickerStyle(.segmented).frame(width: 202)
-                }
-                HStack(spacing: 14) {
-                    Button { page = .settings } label: { Image(systemName: "gearshape") }
-                        .accessibilityLabel("설정").help("설정")
-                    Button { page = .info } label: { Image(systemName: "info.circle") }
-                        .accessibilityLabel("집계 방식과 사용법").help("집계 방식과 사용법")
-                    Spacer()
-                    Button("종료") { NSApplication.shared.terminate(nil) }.keyboardShortcut("q")
-                }
-                .buttonStyle(.plain).foregroundStyle(.secondary)
-            case .settings:
-                preferences
-            case .info:
-                Text("이 Mac에 기록된 토큰을 집계합니다. 입력은 캐시 쓰기를 포함하고 캐시 읽기는 따로 셉니다.\n\n계정 한도는 Codex 기록과 Claude Code 상태줄에서 가져옵니다. Claude는 설정에서 연동할 수 있습니다.\n\n데스크톱 카드는 드래그로 옮기고 두 번 클릭해 열 수 있습니다. 시스템 위젯은 위젯 편집에서 Agent Meter를 추가하세요.")
-                    .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                .scrollBounceBehavior(.basedOnSize)
+                .id(page)
             }
+            Divider()
+            HStack {
+                Label("데스크톱", systemImage: "macwindow")
+                    .foregroundStyle(.secondary)
+                Spacer(minLength: 4)
+                Picker("데스크톱 위젯", selection: $model.mode) {
+                    ForEach(PanelMode.allCases) { mode in Text(mode.name).tag(mode) }
+                }
+                .labelsHidden().pickerStyle(.segmented).frame(maxWidth: 202)
+            }
+            HStack(spacing: 14) {
+                Button { page = page == .settings ? .usage : .settings } label: {
+                    Image(systemName: "gearshape").frame(width: 20, height: 20)
+                }
+                .foregroundStyle(page == .settings ? Color.accentColor : Color.secondary)
+                .accessibilityLabel("설정").help("설정").keyboardShortcut(",")
+                Button { page = page == .info ? .usage : .info } label: {
+                    Image(systemName: "info.circle").frame(width: 20, height: 20)
+                }
+                .foregroundStyle(page == .info ? Color.accentColor : Color.secondary)
+                .accessibilityLabel("집계 방식과 사용법").help("집계 방식과 사용법")
+                Spacer()
+                Button("종료") { NSApplication.shared.terminate(nil) }.keyboardShortcut("q")
+            }
+            .buttonStyle(.plain).foregroundStyle(.secondary)
         }
         .padding(.horizontal, 20).padding(.vertical, 16)
-        .frame(width: 364)
-        .fixedSize(horizontal: false, vertical: true)
         .onChange(of: model.summary?.today.date) { day = nil }
-        .onDisappear { page = .usage }
+    }
+
+    private var content: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            if page == .settings {
+                preferences
+                Divider()
+            } else if page == .info {
+                Text("이 Mac에 기록된 토큰을 집계합니다. 입력은 캐시 쓰기를 포함하고 캐시 읽기는 따로 셉니다.\n\n계정 한도는 Codex 기록과 Claude Code 상태줄에서 가져옵니다. Claude는 설정에서 연동할 수 있습니다.\n\n데스크톱 카드는 드래그로 옮기고 두 번 클릭해 열 수 있습니다. 시스템 위젯은 위젯 편집에서 Agent Meter를 추가하세요.")
+                    .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                Divider()
+            }
+            if let data = model.summary {
+                metrics(data)
+            } else {
+                ProgressView("사용량을 집계하고 있어요").frame(maxWidth: .infinity, minHeight: 156)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, 3)
     }
 
     private var preferences: some View {
