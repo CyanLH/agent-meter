@@ -11,6 +11,16 @@ final class AgentMeter: NSObject, NSApplicationDelegate {
     private var timer: Timer?
 
     static func main() {
+        // A status line invocation must never open a GUI or start the log scanner.
+        if CommandLine.arguments.count == 2 {
+            let flag = CommandLine.arguments[1]
+            if flag == "--claude-statusline" || flag == "--claude-statusline-pass" {
+                signal(SIGPIPE, SIG_IGN)
+                let forward = flag == "--claude-statusline-pass" && isatty(STDOUT_FILENO) == 0
+                ClaudeStatusLine.consume(input: .standardInput, forwardingTo: forward ? .standardOutput : nil)
+                return
+            }
+        }
         let app = NSApplication.shared
         let delegate = AgentMeter()
         app.setActivationPolicy(.accessory)

@@ -198,7 +198,9 @@ extension Summary {
         sample.found = Agent.allCases
         sample.quotas = [
             Quota(agent: .codex, minutes: 300, used: 36, reset: now.addingTimeInterval(8400), observed: now),
-            Quota(agent: .codex, minutes: 10080, used: 62, reset: now.addingTimeInterval(183600), observed: now)
+            Quota(agent: .codex, minutes: 10080, used: 62, reset: now.addingTimeInterval(183600), observed: now),
+            Quota(agent: .claude, minutes: 300, used: 54, reset: now.addingTimeInterval(5400), observed: now),
+            Quota(agent: .claude, minutes: 10080, used: 28, reset: now.addingTimeInterval(356400), observed: now)
         ]
         return sample
     }

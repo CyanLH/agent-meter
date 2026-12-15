@@ -37,6 +37,8 @@ final class UsageModel {
     var summary: Summary?
     var busy = false
     var writeFailed = false
+    private(set) var claudeLinked = false
+    private(set) var claudeNotice: String?
     var mode = PanelMode(rawValue: UserDefaults.standard.object(forKey: "panel") as? Int ?? 2) ?? .medium {
         didSet {
             UserDefaults.standard.set(mode.rawValue, forKey: "panel")
@@ -54,21 +56,41 @@ final class UsageModel {
     @ObservationIgnored var valueChanged: (() -> Void)?
     @ObservationIgnored private var lastReload = Date.distantPast
     @ObservationIgnored private let scanner: UsageScanner
+    @ObservationIgnored private let claudeIntegration = ClaudeIntegration.currentUser
 
     init() {
-        let environment = ProcessInfo.processInfo.environment
-        func configured(_ name: String) -> URL? {
-            guard let path = environment[name], path.hasPrefix("/") else { return nil }
-            return URL(fileURLWithPath: path, isDirectory: true)
+        let path = ProcessInfo.processInfo.environment["CODEX_HOME"] ?? ""
+        scanner = UsageScanner(codexHome: path.hasPrefix("/") ? URL(fileURLWithPath: path, isDirectory: true) : nil,
+                               claudeHome: claudeIntegration.settings.deletingLastPathComponent())
+        claudeLinked = claudeIntegration.isLinked
+    }
+
+    func setClaudeLinked(_ enabled: Bool) {
+        claudeNotice = nil
+        do {
+            try claudeIntegration.setLinked(enabled)
+            claudeLinked = claudeIntegration.isLinked
+            if !claudeLinked {
+                do { try ClaudeLimits.clear() }
+                catch { claudeNotice = "연동은 껐지만 저장된 한도 수치를 지우지 못했어요." }
+            }
+        } catch {
+            claudeLinked = claudeIntegration.isLinked
+            claudeNotice = "Claude Code 설정을 변경할 수 없어요. 설정 파일 권한과 상태줄 명령을 확인해 주세요."
         }
-        scanner = UsageScanner(codexHome: configured("CODEX_HOME"), claudeHome: configured("CLAUDE_CONFIG_DIR"))
+        reload(manual: true)
     }
 
     func reload(manual: Bool = false) {
         guard !busy else { return }
         busy = true
         Task(priority: .utility) {
-            let next = await scanner.scan()
+            var next = await scanner.scan()
+            claudeLinked = claudeIntegration.isLinked
+            if !claudeLinked { next.quotas.removeAll { $0.agent == .claude } }
+            let windowsChanged = summary?.quotas.elementsEqual(next.quotas) {
+                $0.agent == $1.agent && $0.minutes == $1.minutes
+            } != true
             let changed = summary?.hasSameMetrics(as: next) != true
             summary = next
             busy = false
@@ -77,7 +99,7 @@ final class UsageModel {
                 try SummaryFile.write(next)
                 writeFailed = false
                 let seconds = next.updated.timeIntervalSince(lastReload)
-                if manual || seconds >= 900 || (changed && seconds >= 300) {
+                if manual || windowsChanged || seconds >= 900 || (changed && seconds >= 300) {
                     WidgetCenter.shared.reloadTimelines(ofKind: SummaryFile.kind)
                     lastReload = next.updated
                 }

@@ -75,22 +75,43 @@ struct MeterCard: View {
                 }
             }
             Divider()
+            // Use shared columns when both providers have both windows. Incomplete
+            // rows keep their own labels so a weekly value never implies a 5h one.
+            ViewThatFits(in: .horizontal) {
+                if Agent.allCases.allSatisfy({ report.summary.windows($0, at: now).count == 2 }) {
+                    mediumRows(report, paired: true)
+                }
+                mediumRows(report, paired: false)
+            }
+        }
+    }
+
+    private func mediumRows(_ report: MeterReport, paired: Bool) -> some View {
+        Grid(alignment: .trailing, horizontalSpacing: 5, verticalSpacing: 9) {
             ForEach(Agent.allCases) { agent in
-                HStack(spacing: 14) {
-                    provider(agent, report)
-                        .frame(maxWidth: .infinity)
-                    let windows = report.summary.windows(agent, at: now)
-                    let limits = windows.map { "\($0.label) \($0.percent)%" }.joined(separator: " · ")
-                    Text(verbatim: windows.isEmpty ? report.breakdown(agent) : limits + " 사용")
-                        .font(.callout).monospacedDigit()
-                        .foregroundStyle(Color.primary.opacity(windows.isEmpty ? 0.78 : 1))
-                        .lineLimit(1).minimumScaleFactor(0.8)
-                        .frame(maxWidth: .infinity, alignment: .trailing)
-                        .accessibilityLabel(windows.isEmpty ? report.breakdown(agent) : "계정 한도 사용률, \(limits)")
+                let windows = report.summary.windows(agent, at: now)
+                GridRow {
+                    provider(agent, report).padding(.trailing, 8)
+                    if paired {
+                        ForEach(windows, id: \.minutes) { window in
+                            Text(verbatim: window.label).foregroundStyle(.primary.opacity(0.78))
+                                .padding(.leading, window.minutes == 300 ? 0 : 4)
+                                .accessibilityLabel("\(window.label) 계정 한도")
+                            Text("\(window.percent)%").fontWeight(.medium)
+                        }
+                        Text("사용")
+                    } else {
+                        let limits = windows.map { "\($0.label) \($0.percent)%" }.joined(separator: " · ")
+                        Text(verbatim: windows.isEmpty ? report.breakdown(agent) : limits + " 사용")
+                            .foregroundStyle(Color.primary.opacity(windows.isEmpty ? 0.78 : 1))
+                            .frame(maxWidth: .infinity, alignment: .trailing)
+                            .accessibilityLabel(windows.isEmpty ? report.breakdown(agent) : "계정 한도 사용률, \(limits)")
+                    }
                 }
                 .accessibilityElement(children: .combine)
             }
         }
+        .font(.callout).monospacedDigit().lineLimit(1).minimumScaleFactor(0.8)
     }
 
     private func large(_ report: MeterReport) -> some View {

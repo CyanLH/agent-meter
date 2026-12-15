@@ -22,4 +22,5 @@ xcuserdata/
 *.dmg
 *.sqlite*
 summary-v1.json
+claude-limits-v1.json
 __pycache__/

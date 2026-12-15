@@ -1,6 +1,7 @@
 import Foundation
 
 actor UsageScanner {
+    private let home: URL
     private let roots: [Agent: [URL]]
     private var files: [URL: LogReader] = [:]
     private var windowStart: Date?
@@ -8,6 +9,7 @@ actor UsageScanner {
 
     init(home: URL = FileManager.default.homeDirectoryForCurrentUser, codexHome: URL? = nil,
          claudeHome: URL? = nil) {
+        self.home = home
         let codex = codexHome ?? home.appendingPathComponent(".codex")
         roots = [
             .codex: ["sessions", "archived_sessions"].map { codex.appendingPathComponent($0) },
@@ -61,7 +63,7 @@ actor UsageScanner {
         var legacyCodex = Set<UsageEvent.Key>()
         var codexEvents: [UsageEvent.Key: UsageEvent] = [:]
         var claudeMessages: [UsageEvent.Key: UsageEvent] = [:]
-        var limits: [Quota] = []
+        var limits = ClaudeLimits.read(at: now, home: home)
         func add(_ event: UsageEvent, to agent: Agent) {
             guard let index = summary.days.lastIndex(where: { $0.date <= event.time }) else { return }
             let sum = summary.days[index][agent] + event.tokens
