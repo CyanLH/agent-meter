@@ -89,6 +89,7 @@ struct Details: View {
         VStack(alignment: .leading, spacing: 14) {
             if page == .settings {
                 preferences
+                    .onAppear { model.loginItem.refresh() }
                 Divider()
             } else if page == .info {
                 Text("이 Mac에 기록된 토큰을 집계합니다. 입력은 캐시 쓰기를 포함하고 캐시 읽기는 따로 셉니다.\n\n계정 한도는 Codex 기록과 Claude Code 상태줄에서 가져옵니다. Claude는 설정에서 연동할 수 있습니다.\n\n데스크톱 카드는 드래그로 옮기고 두 번 클릭해 열 수 있습니다. 시스템 위젯은 위젯 편집에서 Agent Meter를 추가하세요.")
@@ -106,7 +107,26 @@ struct Details: View {
     }
 
     private var preferences: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        let loginItem = model.loginItem
+        return VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 6) {
+                Toggle(isOn: Binding(
+                    get: { loginItem.isEnabled },
+                    set: { loginItem.setEnabled($0) }
+                )) {
+                    Text("로그인 시 자동 실행").frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .disabled(loginItem.requiresApproval)
+                if let message = loginItem.notice {
+                    notice(message)
+                } else if loginItem.requiresApproval {
+                    notice("시스템 설정에서 Agent Meter의 자동 실행을 허용해 주세요.")
+                }
+                if loginItem.requiresApproval || loginItem.notice != nil {
+                    Button("로그인 항목 열기") { loginItem.openSettings() }
+                }
+            }
+            Divider()
             Toggle(isOn: $model.showValue) {
                 Text("메뉴 막대에 오늘 사용량 표시").frame(maxWidth: .infinity, alignment: .leading)
             }

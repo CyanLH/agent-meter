@@ -34,6 +34,7 @@ enum PanelMode: Int, CaseIterable, Identifiable {
 
 @MainActor @Observable
 final class UsageModel {
+    let loginItem = LoginItem()
     var summary: Summary?
     var busy = false
     var writeFailed = false
