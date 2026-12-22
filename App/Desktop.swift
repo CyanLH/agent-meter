@@ -3,20 +3,47 @@ import SwiftUI
 
 struct DesktopSurface: View {
     let model: UsageModel
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    let focus: DesktopFocus
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: 26, style: .continuous)
-        let dimensions = model.mode.dimensions
-        let content = MeterCard(summary: model.summary, now: model.summary?.updated ?? Date(),
-                                size: model.mode.card, monochrome: false)
-            .padding(model.mode == .small ? 16 : 18)
-            .frame(width: dimensions.width, height: dimensions.height)
-        if reduceTransparency {
-            content.background(Color(nsColor: .windowBackgroundColor), in: shape)
-        } else {
-            content.glassEffect(.regular, in: shape)
+        DesktopCard(summary: model.summary, now: Date(), mode: model.mode, inFront: focus.inFront)
+    }
+}
+
+struct DesktopCard: View {
+    let summary: Summary?
+    let now: Date
+    let mode: PanelMode
+    let inFront: Bool
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 27, style: .continuous)
+        let opaque = reduceTransparency || contrast == .increased
+        let shadow = Color(red: 0.05, green: 0.13, blue: 0.19)
+        ZStack {
+            if opaque {
+                shape.fill(shadow)
+            } else {
+                shape.fill(shadow.opacity(scheme == .dark ? 0.26 : 0.49))
+                    .glassEffect(.regular, in: shape)
+            }
+            CardSky(opaque: opaque)
+                .clipShape(shape).opacity(inFront ? 1 : 0)
+            MeterCard(summary: summary, now: now, size: mode.card,
+                      appearance: inFront ? .color : .monochrome)
+                .padding(.horizontal, mode == .large ? 21 : (mode == .medium ? 19 : 16))
+                .padding(.vertical, mode == .large ? 20 : 17)
         }
+        .overlay {
+            shape.strokeBorder(.linearGradient(colors: [.white.opacity(0.54), .white.opacity(0.04), .white.opacity(0.25)],
+                                                startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 0.65)
+        }
+        .frame(width: mode.dimensions.width, height: mode.dimensions.height)
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.18), value: inFront)
     }
 }
 
@@ -42,11 +69,12 @@ final class Desktop {
                                 backing: .buffered, defer: false)
     private let defaults = UserDefaults.standard
     private let model: UsageModel
+    private let focus = DesktopFocus()
     private let surface: DragSurface
 
     init(model: UsageModel, open: @escaping () -> Void) {
         self.model = model
-        surface = DragSurface(rootView: DesktopSurface(model: model))
+        surface = DragSurface(rootView: DesktopSurface(model: model, focus: focus))
         surface.open = open
         surface.sizingOptions = []
         panel.isOpaque = false
@@ -62,6 +90,7 @@ final class Desktop {
     }
 
     func update() {
+        focus.setEnabled(model.mode != .hidden)
         guard model.mode != .hidden, let main = NSScreen.main else { panel.orderOut(nil); return }
         let size = model.mode.dimensions
         let key = "anchor"

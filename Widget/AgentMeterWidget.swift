@@ -46,9 +46,9 @@ struct WidgetContent: View {
     }
 
     var body: some View {
-        MeterCard(summary: reading.summary, now: reading.date, size: size, monochrome: mode != .fullColor)
+        MeterCard(summary: reading.summary, now: reading.date, size: size, appearance: mode == .fullColor ? .color : .system)
             .containerBackground(for: .widget) {
-                Color(nsColor: .windowBackgroundColor)
+                if mode == .fullColor { CardSky(opaque: true) }
             }
             .widgetURL(URL(string: "agentmeter://usage"))
     }

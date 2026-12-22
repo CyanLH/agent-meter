@@ -27,10 +27,8 @@ enum Amount {
 
 struct Ink {
     let scheme: ColorScheme
-    var mono = false
 
     func color(_ agent: Agent) -> Color {
-        if mono { return .primary.opacity(agent == .codex ? 1 : 0.58) }
         switch (agent, scheme) {
         case (.codex, .dark): return Color(red: 0.28, green: 0.76, blue: 1)
         case (.claude, .dark): return Color(red: 1, green: 0.66, blue: 0.37)
@@ -70,28 +68,6 @@ struct TokenHeading: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("\(value.formatted()) 토큰")
         }
-    }
-}
-
-struct SplitBar: View {
-    let usage: DayUsage
-    let ink: Ink
-    var body: some View {
-        GeometryReader { box in
-            let both = usage.codex.total > 0 && usage.claude.total > 0
-            let gap: CGFloat = both ? 2 : 0
-            let fraction = CGFloat(usage.codex.total) / CGFloat(max(usage.tokens.total, 1))
-            if usage.tokens.total == 0 {
-                Capsule().fill(.quaternary)
-            } else {
-                HStack(spacing: gap) {
-                    Capsule().fill(ink.color(.codex))
-                        .frame(width: (box.size.width - gap) * fraction)
-                    Capsule().fill(ink.color(.claude))
-                }
-            }
-        }
-        .frame(height: 6).widgetAccentable().accessibilityHidden(true)
     }
 }
 
