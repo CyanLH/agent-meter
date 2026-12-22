@@ -3,6 +3,8 @@ import SwiftUI
 struct Details: View {
     @Bindable var model: UsageModel
     var measuring = false
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.colorSchemeContrast) private var contrast
     @State private var day: Date?
     @State private var week = true
     @State private var page = Page.usage
@@ -13,8 +15,19 @@ struct Details: View {
         case info = "집계 방식과 사용법"
     }
 
-    private var appearance: CardAppearance { model.focus.inFront ? .color : .monochrome }
-    private var secondary: Color { appearance.text.opacity(0.8) }
+    private var secondary: Color { .primary.opacity(contrast == .increased ? 1 : 0.84) }
+    private var line: Color {
+        scheme == .dark ? CardAppearance.color.line : Color(red: 0.02, green: 0.31, blue: 0.68)
+    }
+
+    private func tint(for agent: Agent) -> Color {
+        if scheme == .dark { return CardAppearance.color.tint(agent) }
+        switch agent {
+        case .codex: return Color(red: 0, green: 0.34, blue: 0.60)
+        case .claude: return Color(red: 0.64, green: 0.24, blue: 0.04)
+        }
+    }
+
     private var selected: DayUsage? { model.summary?.days.first { $0.date == day } }
 
     var body: some View {
@@ -69,19 +82,18 @@ struct Details: View {
                 Button { page = page == .settings ? .usage : .settings } label: {
                     Image(systemName: "gearshape").frame(width: 20, height: 20)
                 }
-                .foregroundStyle(page == .settings ? appearance.line : secondary)
+                .foregroundStyle(page == .settings ? line : secondary)
                 .accessibilityLabel("설정").help("설정").keyboardShortcut(",")
                 Button { page = page == .info ? .usage : .info } label: {
                     Image(systemName: "info.circle").frame(width: 20, height: 20)
                 }
-                .foregroundStyle(page == .info ? appearance.line : secondary)
+                .foregroundStyle(page == .info ? line : secondary)
                 .accessibilityLabel("집계 방식과 사용법").help("집계 방식과 사용법")
                 Spacer()
                 Button("종료") { NSApplication.shared.terminate(nil) }.keyboardShortcut("q")
             }
             .buttonStyle(.plain).foregroundStyle(secondary)
         }
-        .foregroundStyle(appearance.text)
         .padding(.horizontal, 20).padding(.vertical, 16)
         .onChange(of: model.summary?.today.date) { day = nil }
     }
@@ -180,7 +192,7 @@ struct Details: View {
                     .labelsHidden().pickerStyle(.segmented).frame(width: selected == nil ? 106 : 145)
                 }
             }
-            TrendChart(days: data.days, ink: appearance.line, labels: true,
+            TrendChart(days: data.days, ink: line, labels: true,
                        selected: week ? nil : display.date) { value in
                 week = false
                 day = value == data.today.date ? nil : value
@@ -207,10 +219,10 @@ struct Details: View {
 
     private func provider(_ report: CardReport, agent: Agent, display: DayUsage) -> some View {
         let quotas = report.summary.windows(agent, at: report.now)
-        let tint = appearance.tint(agent)
+        let tint = tint(for: agent)
         return VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 9) {
-                AgentMark(agent: agent, appearance: appearance, side: 26)
+                AgentMark(agent: agent, tint: tint, side: 26)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(agent.rawValue).font(.system(size: 15, weight: .semibold))
                     if let latest = quotas.map(\.observed).max() {

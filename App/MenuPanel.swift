@@ -3,12 +3,22 @@ import SwiftUI
 
 struct MenuSurface: View {
     let model: UsageModel
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
 
     var body: some View {
         Details(model: model)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .environment(\.colorScheme, .dark)
-            .modifier(MeterGlass(inFront: model.focus.inFront))
+            .background {
+                if reduceTransparency || contrast == .increased {
+                    Color(nsColor: .windowBackgroundColor)
+                } else {
+                    // Keep labels legible over bright and dark windows without the card's blue gradient.
+                    let wash = scheme == .dark ? Color.black.opacity(0.44) : Color.white.opacity(0.36)
+                    wash.glassEffect(.regular, in: MeterGlass.outline)
+                }
+            }
             // Keep the glass effect's shadow inside the panel. AppKit draws the outer shadow.
             .clipShape(MeterGlass.outline)
     }

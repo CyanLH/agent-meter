@@ -27,14 +27,20 @@ enum Amount {
 
 struct AgentMark: View {
     let agent: Agent
-    let appearance: CardAppearance
+    let tint: Color
     let side: CGFloat
 
     var body: some View {
         Image(agent == .codex ? "CodexMark" : "ClaudeMark")
             .renderingMode(.template).resizable().scaledToFit()
-            .foregroundStyle(appearance.tint(agent)).frame(width: side, height: side)
+            .foregroundStyle(tint).frame(width: side, height: side)
             .widgetAccentable().accessibilityHidden(true)
+    }
+}
+
+extension AgentMark {
+    init(agent: Agent, appearance: CardAppearance, side: CGFloat) {
+        self.init(agent: agent, tint: appearance.tint(agent), side: side)
     }
 }
 
@@ -65,7 +71,7 @@ struct LimitDetail: View {
             Text("\(value.percent)% 사용").fontWeight(.semibold).monospacedDigit()
                 .frame(width: 65, alignment: .leading)
             GeometryReader { frame in
-                Capsule().fill(.white.opacity(0.18))
+                Capsule().fill(.primary.opacity(0.18))
                     .overlay(alignment: .leading) {
                         Capsule().fill(tint).frame(width: frame.size.width * CGFloat(value.used / 100))
                     }
