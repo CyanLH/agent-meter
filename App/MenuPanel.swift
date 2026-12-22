@@ -1,18 +1,14 @@
 import AppKit
 import SwiftUI
 
-private struct MenuSurface: View {
+struct MenuSurface: View {
     let model: UsageModel
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: 22, style: .continuous)
-        let content = Details(model: model).frame(maxWidth: .infinity, maxHeight: .infinity)
-        if reduceTransparency {
-            content.background(Color(nsColor: .windowBackgroundColor), in: shape)
-        } else {
-            content.glassEffect(.regular, in: shape)
-        }
+        Details(model: model)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .environment(\.colorScheme, .dark)
+            .modifier(MeterGlass(inFront: model.focus.inFront))
     }
 }
 
@@ -20,6 +16,7 @@ private struct MenuSurface: View {
 /// of the height SwiftUI reports when switching pages or refreshing the summary.
 @MainActor
 final class MenuPanel: NSPanel {
+    private weak var focus: DesktopFocus?
     override var canBecomeKey: Bool { true }
     override var canBecomeMain: Bool { false }
 
@@ -60,6 +57,8 @@ final class MenuPanel: NSPanel {
         let rect = MenuLayout.frame(visible: visible, anchor: anchor, size: size)
         guard !rect.isEmpty else { return }
 
+        focus = model.focus
+        focus?.setMenuActive(true)
         // A new host gives every opening a fresh usage page and scroll position.
         let host = NSHostingView(rootView: MenuSurface(model: model))
         host.sizingOptions = []
@@ -79,6 +78,11 @@ final class MenuPanel: NSPanel {
     }
 
     override func cancelOperation(_ sender: Any?) { orderOut(nil) }
+
+    override func orderOut(_ sender: Any?) {
+        super.orderOut(sender)
+        focus?.setMenuActive(false)
+    }
 
     override func resignKey() {
         super.resignKey()

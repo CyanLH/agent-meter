@@ -64,7 +64,7 @@ struct MeterCard: View {
             VStack(spacing: 10) {
                 ForEach(Agent.allCases) { agent in
                     HStack(spacing: 6) {
-                        logo(agent, side: 17)
+                        AgentMark(agent: agent, appearance: appearance, side: 17)
                         Text(agent.rawValue).fontWeight(.medium)
                         Spacer(minLength: 2)
                         Text(verbatim: detail(report, agent)).font(.system(size: 12)).opacity(0.83)
@@ -113,13 +113,8 @@ struct MeterCard: View {
     private func number(_ report: CardReport) -> some View {
         let value = report.summary.week.tokens.total
         let font: CGFloat = size == .large ? 38 : (size == .medium ? 31 : 29)
-        return HStack(alignment: .firstTextBaseline, spacing: 5) {
-            Text(verbatim: Amount.compact(value))
-                .font(.system(size: font, weight: .medium)).tracking(-font * 0.038)
-            Text("토큰").font(.system(size: 13, weight: .medium)).opacity(0.75)
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("최근 7일 합계, \(value.formatted()) 토큰")
+        return TokenAmount(value: value, size: font)
+            .accessibilityLabel("최근 7일 합계, \(value.formatted()) 토큰")
     }
 
     private func daily(_ report: CardReport) -> some View {
@@ -131,7 +126,7 @@ struct MeterCard: View {
 
     private func row(_ report: CardReport, _ agent: Agent) -> some View {
         HStack(spacing: 10) {
-            logo(agent, side: 26)
+            AgentMark(agent: agent, appearance: appearance, side: 26)
             VStack(alignment: .leading, spacing: 4) {
                 Text(agent.rawValue).font(.system(size: 15, weight: .semibold))
                 Text(verbatim: detail(report, agent)).font(.system(size: 12)).opacity(0.82)
@@ -145,13 +140,6 @@ struct MeterCard: View {
         }
         .frame(height: 43)
         .accessibilityElement(children: .combine)
-    }
-
-    private func logo(_ agent: Agent, side: CGFloat) -> some View {
-        Image(agent == .codex ? "CodexMark" : "ClaudeMark")
-            .renderingMode(.template).resizable().scaledToFit()
-            .foregroundStyle(appearance.tint(agent)).frame(width: side, height: side)
-            .widgetAccentable().accessibilityHidden(true)
     }
 
     private func detail(_ report: CardReport, _ agent: Agent) -> String {

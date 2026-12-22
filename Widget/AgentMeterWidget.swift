@@ -36,6 +36,7 @@ struct MeterTimeline: TimelineProvider {
 struct WidgetContent: View {
     @Environment(\.widgetFamily) private var family
     @Environment(\.widgetRenderingMode) private var mode
+    @Environment(\.showsWidgetContainerBackground) private var showsBackground
     let reading: Reading
     var size: MeterSize {
         switch family {
@@ -46,9 +47,12 @@ struct WidgetContent: View {
     }
 
     var body: some View {
-        MeterCard(summary: reading.summary, now: reading.date, size: size, appearance: mode == .fullColor ? .color : .system)
+        // macOS owns the desktop transition. The host can remove the background
+        // independently of the rendering mode, including on a cached timeline.
+        let appearance: CardAppearance = mode == .fullColor && showsBackground ? .color : .system
+        MeterCard(summary: reading.summary, now: reading.date, size: size, appearance: appearance)
             .containerBackground(for: .widget) {
-                if mode == .fullColor { CardSky(opaque: true) }
+                CardSky(opaque: true)
             }
             .widgetURL(URL(string: "agentmeter://usage"))
     }
@@ -61,6 +65,7 @@ struct AgentMeterWidget: Widget {
             WidgetContent(reading: entry)
         }
         .configurationDisplayName("에이전트 사용량")
+        .containerBackgroundRemovable(true)
         .description("Codex와 Claude Code의 토큰 사용량과 최근 7일 추이를 확인합니다.")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }

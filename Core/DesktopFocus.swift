@@ -1,8 +1,8 @@
 import AppKit
 import Observation
 
-/// A nonactivating panel never becomes key. A Finder window and the desktop
-/// also share a process, so an application switch alone isn't sufficient.
+/// The card and menu are nonactivating panels. Neither can rely on the
+/// foreground app alone to reflect a user's interaction with Agent Meter.
 @MainActor @Observable
 final class DesktopFocus: NSObject {
     enum Selection {
@@ -12,6 +12,8 @@ final class DesktopFocus: NSObject {
     private(set) var inFront = false
     @ObservationIgnored private var enabled = false
     @ObservationIgnored private var suspended = false
+    @ObservationIgnored private var hovered = false
+    @ObservationIgnored private var menuActive = false
     @ObservationIgnored private var checks: Task<Void, Never>?
     @ObservationIgnored private let selection: @MainActor () -> Selection
 
@@ -28,6 +30,19 @@ final class DesktopFocus: NSObject {
 
     func setEnabled(_ show: Bool) {
         enabled = show
+        if !show { hovered = false }
+        refresh()
+    }
+
+    func setHovered(_ inside: Bool) {
+        guard enabled, !suspended, hovered != inside else { return }
+        hovered = inside
+        refresh()
+    }
+
+    func setMenuActive(_ active: Bool) {
+        guard menuActive != active else { return }
+        menuActive = active
         refresh()
     }
 
@@ -38,51 +53,70 @@ final class DesktopFocus: NSObject {
             switch name {
             case NSWorkspace.screensDidSleepNotification, NSWorkspace.sessionDidResignActiveNotification:
                 suspended = true
+                hovered = false
             case NSWorkspace.screensDidWakeNotification, NSWorkspace.sessionDidBecomeActiveNotification:
                 suspended = false
             default:
                 break
             }
-            refresh()
+            refresh(afterSwitch: name == NSWorkspace.didActivateApplicationNotification ||
+                    name == NSWorkspace.activeSpaceDidChangeNotification)
         }
     }
 
-    private func refresh() {
+    private func refresh(afterSwitch: Bool = false) {
         checks?.cancel()
         checks = nil
-        guard update() else { return }
+        guard !suspended, enabled, !hovered, !menuActive else {
+            setColor(!suspended && (menuActive || (enabled && hovered)))
+            return
+        }
+        // The workspace can post a switch before frontmostApplication settles.
+        guard update() || afterSwitch else { return }
         // Opening or closing a Finder window doesn't necessarily switch apps.
         checks = Task { @MainActor [weak self] in
+            var delay: Duration = afterSwitch ? .milliseconds(120) : .milliseconds(450)
             while !Task.isCancelled {
-                do { try await Task.sleep(for: .milliseconds(450), tolerance: .milliseconds(70)) }
+                do { try await Task.sleep(for: delay, tolerance: .milliseconds(50)) }
                 catch { return }
                 guard !Task.isCancelled, self?.update() == true else { return }
+                delay = .milliseconds(450)
             }
         }
     }
 
+    private func setColor(_ active: Bool) {
+        if inFront != active { inFront = active }
+    }
+
     private func update() -> Bool {
-        let state = enabled && !suspended ? selection() : .otherApp
-        if inFront != (state == .desktop) { inFront = state == .desktop }
+        let state = selection()
+        setColor(state == .desktop)
         return state != .otherApp
     }
 
     private static func currentSelection() -> Selection {
         guard let app = NSWorkspace.shared.frontmostApplication,
               app.bundleIdentifier == "com.apple.finder" else { return .otherApp }
-        let windows = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements],
-                                                 kCGNullWindowID) as? [[String: Any]]
-        return desktopSelected(finder: app.processIdentifier, windows: windows) ? .desktop : .finderWindow
+        // Use the actual topmost hit in AppKit screen coordinates, even on a
+        // display above or to the left of the main display.
+        let hit = NSWindow.windowNumber(at: NSEvent.mouseLocation, belowWindowWithWindowNumber: 0)
+        let windows = CGWindowListCopyWindowInfo(.optionOnScreenOnly, kCGNullWindowID) as? [[String: Any]]
+        return desktopSelected(finder: app.processIdentifier, windows: windows, hit: hit) ? .desktop : .finderWindow
     }
 
-    nonisolated static func desktopSelected(finder: pid_t, windows: [[String: Any]]?) -> Bool {
+    nonisolated static func desktopSelected(finder: pid_t, windows: [[String: Any]]?, hit: Int = 0) -> Bool {
         guard finder > 0, let windows else { return false }
+        var hasWindow = false
         for window in windows where window[kCGWindowOwnerPID as String] as? pid_t == finder {
             guard let layer = window[kCGWindowLayer as String] as? Int else { return false }
-            if layer == 0, (window[kCGWindowAlpha as String] as? Double ?? 1) > 0 {
-                return false
+            guard (window[kCGWindowAlpha as String] as? Double ?? 1) > 0 else { continue }
+            if hit > 0, window[kCGWindowNumber as String] as? Int == hit,
+               layer == CGWindowLevelForKey(.desktopIconWindow) {
+                return true
             }
+            if layer == 0 { hasWindow = true }
         }
-        return true
+        return !hasWindow
     }
 }

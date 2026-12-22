@@ -34,6 +34,7 @@ enum PanelMode: Int, CaseIterable, Identifiable {
 
 @MainActor @Observable
 final class UsageModel {
+    let focus = DesktopFocus()
     let loginItem = LoginItem()
     var summary: Summary?
     var busy = false

@@ -6,6 +6,8 @@ struct TrendChart: View {
     let ink: Color
     var agent: Agent?
     var labels = false
+    var selected: Date?
+    var choose: ((Date) -> Void)?
 
     var body: some View {
         let series = TrendSeries(days.map { day in
@@ -22,6 +24,7 @@ struct TrendChart: View {
             let points = series.levels.enumerated().map {
                 CGPoint(x: inset + CGFloat($0.offset) * step, y: bottom - $0.element * vertical)
             }
+            let selectedIndex = days.firstIndex { $0.date == selected }
             ZStack(alignment: .topLeading) {
                 if !mini {
                     Path { path in
@@ -44,22 +47,53 @@ struct TrendChart: View {
                                          startPoint: .top, endPoint: .bottom))
                     line.stroke(ink, style: StrokeStyle(lineWidth: mini ? 1.5 : 2.35, lineCap: .round, lineJoin: .round))
                     if !mini {
-                        Circle().fill(ink.opacity(0.25)).frame(width: 12, height: 12).position(last)
-                        Circle().fill(ink).frame(width: 6.5, height: 6.5).position(last)
+                        let point = selectedIndex.map { points[$0] } ?? last
+                        if selectedIndex != nil {
+                            Rectangle().fill(ink.opacity(0.55))
+                                .frame(width: 1, height: height).position(x: point.x, y: height / 2)
+                        }
+                        Circle().fill(ink.opacity(0.25)).frame(width: 12, height: 12).position(point)
+                        Circle().fill(ink).frame(width: 6.5, height: 6.5).position(point)
                     }
                 }
                 if labels {
                     ForEach(days.indices, id: \.self) { index in
-                        let latest = index == days.count - 1
-                        Text(days[index].date, format: .dateTime.locale(Locale(identifier: "ko_KR")).weekday(.abbreviated))
-                            .font(.system(size: 11, weight: latest ? .bold : .medium))
-                            .opacity(latest ? 1 : 0.75)
-                            .position(x: points[index].x, y: height + 13)
+                        let highlight = index == (selectedIndex ?? days.count - 1)
+                        let x = points[index].x
+                        if let choose {
+                            let left = index == 0 ? 0 : x - step / 2
+                            let right = index == days.count - 1 ? box.size.width : x + step / 2
+                            let point = CGPoint(x: x - left, y: height + 13)
+                            dayButton(days[index], at: point, highlight: highlight, choose: choose)
+                                .frame(width: max(0, right - left), height: box.size.height)
+                                .position(x: (left + right) / 2, y: box.size.height / 2)
+                        } else {
+                            weekday(days[index], highlight: highlight).position(x: x, y: height + 13)
+                        }
                     }
                 }
             }
         }
         .accessibilityHidden(!labels)
+    }
+
+    private func weekday(_ day: DayUsage, highlight: Bool) -> some View {
+        Text(day.date, format: .dateTime.locale(Locale(identifier: "ko_KR")).weekday(.abbreviated))
+            .font(.system(size: 11, weight: highlight ? .bold : .medium))
+            .opacity(highlight ? 1 : 0.75)
+    }
+
+    private func dayButton(_ day: DayUsage, at point: CGPoint, highlight: Bool,
+                           choose: @escaping (Date) -> Void) -> some View {
+        let date = day.date.formatted(.dateTime.locale(Locale(identifier: "ko_KR")).month().day().weekday())
+        let description = date + ", " + day.tokens.total.formatted() + " 토큰"
+        return Button { choose(day.date) } label: {
+            weekday(day, highlight: highlight).position(point).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .help(description)
+        .accessibilityLabel(description)
+        .accessibilityAddTraits(day.date == selected ? .isSelected : [])
     }
 
     private func curve(_ series: TrendSeries, points: [CGPoint], dx: CGFloat, dy: CGFloat) -> Path {

@@ -32,7 +32,7 @@ final class AgentMeter: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         status = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         if let button = status.button {
-            button.image = NSImage(systemSymbolName: "chart.bar.fill", accessibilityDescription: "Agent Meter")
+            button.image = NSImage(systemSymbolName: "chart.xyaxis.line", accessibilityDescription: "Agent Meter")
             button.imagePosition = .imageLeading
             button.font = .monospacedDigitSystemFont(ofSize: 12, weight: .medium)
             button.target = self

@@ -18,6 +18,19 @@ import Testing
         #expect(DesktopFocus.desktopSelected(finder: finder, windows: [window(finder, 0, alpha: 0)]))
     }
 
+    @Test func hittingDesktopWinsOverOpenFinderWindowsOnAnyDisplay() {
+        var desktop = window(finder, Int(CGWindowLevelForKey(.desktopIconWindow)))
+        desktop[kCGWindowNumber as String] = 51
+        var folder = window(finder, 0)
+        folder[kCGWindowNumber as String] = 52
+        let visible = [folder, window(123, 0), desktop]
+        #expect(DesktopFocus.desktopSelected(finder: finder, windows: visible, hit: 51))
+        #expect(!DesktopFocus.desktopSelected(finder: finder, windows: visible, hit: 52))
+        #expect(!DesktopFocus.desktopSelected(finder: finder, windows: visible, hit: 53))
+        desktop[kCGWindowOwnerPID as String] = 123
+        #expect(!DesktopFocus.desktopSelected(finder: finder, windows: [desktop, folder], hit: 51))
+    }
+
     @Test func unavailableMetadataKeepsTheCardMonochrome() {
         #expect(!DesktopFocus.desktopSelected(finder: finder, windows: nil))
         #expect(!DesktopFocus.desktopSelected(finder: 0, windows: []))
@@ -47,6 +60,64 @@ struct DesktopFocusLifecycleTests {
                 DispatchQueue.main.async { done.resume() }
             }
         }
+    }
+
+    @Test func hoverAndMenuRemainIndependentOverAnotherApp() {
+        let probe = Probe()
+        let focus = DesktopFocus(center: center, selection: probe.read)
+        focus.setEnabled(true)
+        #expect(!focus.inFront)
+
+        focus.setHovered(true)
+        #expect(focus.inFront)
+        focus.setMenuActive(true)
+        focus.setHovered(false)
+        #expect(focus.inFront)
+        focus.setHovered(true)
+        focus.setMenuActive(false)
+        #expect(focus.inFront)
+        focus.setHovered(false)
+        #expect(!focus.inFront)
+
+        probe.state = .desktop
+        focus.setMenuActive(true)
+        focus.setMenuActive(false)
+        #expect(focus.inFront)
+        probe.state = .otherApp
+        focus.setMenuActive(true)
+        focus.setMenuActive(false)
+        #expect(!focus.inFront)
+    }
+
+    @Test func hidingClearsHoverButAllowsMenuColor() {
+        let probe = Probe()
+        let focus = DesktopFocus(center: center, selection: probe.read)
+        focus.setEnabled(true)
+        focus.setHovered(true)
+        #expect(focus.inFront)
+        focus.setEnabled(false)
+        #expect(!focus.inFront)
+        focus.setMenuActive(true)
+        #expect(focus.inFront)
+        focus.setMenuActive(false)
+        #expect(!focus.inFront)
+        focus.setEnabled(true)
+        #expect(!focus.inFront)
+    }
+
+    @Test func sleepSuppressesColorAndClearsPreviousHover() async {
+        let probe = Probe()
+        let focus = DesktopFocus(center: center, selection: probe.read)
+        focus.setEnabled(true)
+        focus.setHovered(true)
+        focus.setMenuActive(true)
+        #expect(focus.inFront)
+        await send(NSWorkspace.screensDidSleepNotification)
+        #expect(!focus.inFront)
+        focus.setMenuActive(false)
+        #expect(!focus.inFront)
+        await send(NSWorkspace.screensDidWakeNotification)
+        #expect(!focus.inFront)
     }
 
     @Test func activationSleepAndHidingRespectTheCardLifecycle() async {
@@ -89,5 +160,16 @@ struct DesktopFocusLifecycleTests {
         #expect(focus.inFront)
         focus.setEnabled(false)
         #expect(!focus.inFront)
+    }
+
+    @Test func activationMayArriveBeforeTheFrontmostAppChanges() async throws {
+        let probe = Probe()
+        let focus = DesktopFocus(center: center, selection: probe.read)
+        focus.setEnabled(true)
+        await send(NSWorkspace.didActivateApplicationNotification)
+        probe.state = .desktop
+        for _ in 0..<50 where !focus.inFront { try await Task.sleep(for: .milliseconds(40)) }
+        #expect(focus.inFront)
+        focus.setEnabled(false)
     }
 }
