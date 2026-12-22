@@ -26,6 +26,7 @@ struct DesktopCard: View {
 }
 
 struct MeterGlass: ViewModifier {
+    static let outline = RoundedRectangle(cornerRadius: 27, style: .continuous)
     let inFront: Bool
     @Environment(\.colorScheme) private var scheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -33,7 +34,7 @@ struct MeterGlass: ViewModifier {
     @Environment(\.colorSchemeContrast) private var contrast
 
     func body(content: Content) -> some View {
-        let shape = RoundedRectangle(cornerRadius: 27, style: .continuous)
+        let shape = Self.outline
         let opaque = reduceTransparency || contrast == .increased
         let shadow = Color(red: 0.05, green: 0.13, blue: 0.19)
         content.background {

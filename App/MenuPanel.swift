@@ -9,6 +9,8 @@ struct MenuSurface: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .environment(\.colorScheme, .dark)
             .modifier(MeterGlass(inFront: model.focus.inFront))
+            // Keep the glass effect's shadow inside the panel. AppKit draws the outer shadow.
+            .clipShape(MeterGlass.outline)
     }
 }
 
