@@ -56,6 +56,7 @@ final class UsageModel {
     @ObservationIgnored var panelChanged: (() -> Void)?
     @ObservationIgnored var valueChanged: (() -> Void)?
     @ObservationIgnored private var lastReload = Date.distantPast
+    @ObservationIgnored private var forceReloadPending = false
     @ObservationIgnored private let scanner: UsageScanner
     @ObservationIgnored private let claudeIntegration = ClaudeIntegration.currentUser
 
@@ -79,14 +80,22 @@ final class UsageModel {
             claudeLinked = claudeIntegration.isLinked
             claudeNotice = "Claude Code 설정을 변경할 수 없어요. 설정 파일 권한과 상태줄 명령을 확인해 주세요."
         }
-        reload(manual: true)
+        reload(force: true)
     }
 
-    func reload(manual: Bool = false) {
+    func reload(force: Bool = false) {
+        if force { forceReloadPending = true }
         guard !busy else { return }
         busy = true
         Task(priority: .utility) {
-            var next = await scanner.scan()
+            // A scan that started before midnight may still be reading yesterday's data.
+            var next: Summary
+            var forceTimeline: Bool
+            repeat {
+                forceTimeline = forceReloadPending
+                forceReloadPending = false
+                next = await scanner.scan()
+            } while forceReloadPending
             claudeLinked = claudeIntegration.isLinked
             if !claudeLinked { next.quotas.removeAll { $0.agent == .claude } }
             let windowsChanged = summary?.quotas.elementsEqual(next.quotas) {
@@ -100,7 +109,7 @@ final class UsageModel {
                 try SummaryFile.write(next)
                 writeFailed = false
                 let seconds = next.updated.timeIntervalSince(lastReload)
-                if manual || windowsChanged || seconds >= 900 || (changed && seconds >= 300) {
+                if forceTimeline || windowsChanged || seconds >= 900 || (changed && seconds >= 300) {
                     WidgetCenter.shared.reloadTimelines(ofKind: SummaryFile.kind)
                     lastReload = next.updated
                 }

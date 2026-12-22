@@ -9,6 +9,7 @@ final class AgentMeter: NSObject, NSApplicationDelegate {
     private var desktop: Desktop?
     private var pendingOpen = false
     private var timer: Timer?
+    private var refreshObserver: RefreshObserver?
 
     static func main() {
         // A status line invocation must never open a GUI or start the log scanner.
@@ -47,10 +48,8 @@ final class AgentMeter: NSObject, NSApplicationDelegate {
         timer.tolerance = 10
         RunLoop.main.add(timer, forMode: .common)
         self.timer = timer
-        NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(refresh),
-                                                           name: NSWorkspace.didWakeNotification, object: nil)
-        for event in [NSNotification.Name.NSSystemTimeZoneDidChange, .NSCalendarDayChanged] {
-            NotificationCenter.default.addObserver(self, selector: #selector(refresh), name: event, object: nil)
+        refreshObserver = RefreshObserver { [weak self] in
+            self?.model.reload(force: true)
         }
         if pendingOpen { openDetails() }
     }

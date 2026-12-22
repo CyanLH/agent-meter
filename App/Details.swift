@@ -28,7 +28,7 @@ struct Details: View {
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     Button {
-                        model.reload(manual: true)
+                        model.reload(force: true)
                     } label: {
                         Image(systemName: "arrow.clockwise").frame(width: 22, height: 22)
                             .symbolEffect(.rotate, options: .repeating, isActive: model.busy)
