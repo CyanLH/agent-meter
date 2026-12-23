@@ -51,10 +51,11 @@ struct MeterCard: View {
 
     private func medium(_ report: CardReport) -> some View {
         VStack(spacing: 0) {
-            HStack(alignment: .top, spacing: 12) {
+            HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 2) {
                     heading(report)
                     number(report)
+                    daily(report)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 TrendChart(days: report.summary.days, ink: appearance.line)
@@ -120,7 +121,7 @@ struct MeterCard: View {
     private func daily(_ report: CardReport) -> some View {
         let total = report.summary.today.tokens.total
         return Text(verbatim: report.dayLabel + " " + Amount.compact(total))
-            .font(.system(size: size == .small ? 12 : 14, weight: .medium)).opacity(0.93)
+            .font(.system(size: size == .large ? 14 : 12, weight: .medium)).opacity(0.93)
             .accessibilityLabel("\(report.dayLabel) 사용량, \(total.formatted()) 토큰")
     }
 

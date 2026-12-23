@@ -32,6 +32,7 @@
 		B40271BEF333E2748DAB0D4B /* MenuLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B0316469E75E1A2657E6773 /* MenuLayout.swift */; };
 		B49B63B26999346F34BFA1E1 /* CardReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32B6AEB9546B1EFCCB98137F /* CardReport.swift */; };
 		B7062331EA2D4C8EC48FF15C /* UsageScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53F83B0CEF8933405483B4D0 /* UsageScanner.swift */; };
+		B839D30DF3114372B4892B0C /* WidgetUpdate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58C2777616F44AD1959B640B /* WidgetUpdate.swift */; };
 		BB5865519402845BC1471F65 /* TrendChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F598B55B91FEE29F58E26C8 /* TrendChart.swift */; };
 		BC1E738754B343E2524127E2 /* MeterCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AB68A9E53B2D7436CF6EE7C /* MeterCard.swift */; };
 		C2CE7365C81074E13BC93C3A /* Metrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D98A21D54613A68B31E78FF /* Metrics.swift */; };
@@ -79,6 +80,7 @@
 		3B0316469E75E1A2657E6773 /* MenuLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuLayout.swift; sourceTree = "<group>"; };
 		5044A194162AA07455332D33 /* DesktopFocus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopFocus.swift; sourceTree = "<group>"; };
 		53F83B0CEF8933405483B4D0 /* UsageScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageScanner.swift; sourceTree = "<group>"; };
+		58C2777616F44AD1959B640B /* WidgetUpdate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetUpdate.swift; sourceTree = "<group>"; };
 		540562A91A1E0603389C75AA /* Presentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Presentation.swift; sourceTree = "<group>"; };
 		5C92CBC904DB19A2D8172396 /* AgentIcons.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = AgentIcons.xcassets; sourceTree = "<group>"; };
 		6C0D9A9E48CB4D90829D5396 /* RefreshObserver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefreshObserver.swift; sourceTree = "<group>"; };
@@ -134,6 +136,7 @@
 				F7F48D93AAF8157BD2C991C4 /* SummaryFile.swift */,
 				077D8FD7DEC1166A7F6B3020 /* TrendSeries.swift */,
 				53F83B0CEF8933405483B4D0 /* UsageScanner.swift */,
+				58C2777616F44AD1959B640B /* WidgetUpdate.swift */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -333,6 +336,7 @@
 				732CF915F021EC4C8DDE156D /* TrendSeries.swift in Sources */,
 				5F28759012CB3DB31A0EB1FC /* UsageModel.swift in Sources */,
 				B7062331EA2D4C8EC48FF15C /* UsageScanner.swift in Sources */,
+				B839D30DF3114372B4892B0C /* WidgetUpdate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -455,7 +459,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 9;
+				CURRENT_PROJECT_VERSION = 16;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEPLOYMENT_POSTPROCESSING = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -473,7 +477,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 0.4.3;
+				MARKETING_VERSION = 0.4.4;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				OTHER_SWIFT_FLAGS = (
@@ -532,7 +536,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 9;
+				CURRENT_PROJECT_VERSION = 16;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -554,7 +558,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 0.4.3;
+				MARKETING_VERSION = 0.4.4;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;

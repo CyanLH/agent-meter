@@ -30,6 +30,7 @@ final class AgentMeter: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        DispatchQueue.global(qos: .utility).async { WidgetUpdate.retirePreviousBuild() }
         status = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         if let button = status.button {
             button.image = NSImage(systemSymbolName: "chart.xyaxis.line", accessibilityDescription: "Agent Meter")
